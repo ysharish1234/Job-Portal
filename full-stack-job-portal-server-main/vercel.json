@@ -1,0 +1,31 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "Server.js",
+            "use": "@vercel/node"
+        }
+    ],
+    "routes": [
+        {
+            "src": "/health",
+            "dest": "/Server.js"
+        },
+        {
+            "src": "/api/(.*)",
+            "dest": "/Server.js"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/Server.js"
+        }
+    ],
+    "env": {
+        "NODE_ENV": "production"
+    },
+    "functions": {
+        "Server.js": {
+            "maxDuration": 30
+        }
+    }
+}
